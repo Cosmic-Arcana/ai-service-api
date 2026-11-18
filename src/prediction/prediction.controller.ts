@@ -1,5 +1,6 @@
 import { Controller, Inject } from '@nestjs/common';
 import { MessagePattern, Payload, RpcException } from '@nestjs/microservices';
+import { RequireScopes, SpreadScope } from '@cosmic-arcana/sdk';
 import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns';
 import { parseDrawCardsPayload, unwrapEnvelope } from '../tarot/tarot-rpc.payload';
 import { createPrediction } from './create-prediction.use-case';
@@ -10,6 +11,7 @@ import { READING_INTERPRETER, type ReadingInterpreterPort } from './reading-inte
 export class PredictionController {
   constructor(@Inject(READING_INTERPRETER) private readonly interpreter: ReadingInterpreterPort) {}
 
+  @RequireScopes([SpreadScope.CREATE])
   @MessagePattern(AI_MESSAGE_PATTERNS.createPrediction)
   async create(@Payload() envelope: unknown) {
     try {
@@ -22,6 +24,7 @@ export class PredictionController {
     }
   }
 
+  @RequireScopes([SpreadScope.CREATE])
   @MessagePattern(AI_MESSAGE_PATTERNS.interpretReading)
   async interpret(@Payload() envelope: unknown) {
     const data = unwrapEnvelope(envelope).data as {
