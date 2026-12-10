@@ -15,7 +15,7 @@ import { PredictionModule } from './prediction/prediction.module';
       cache: true,
       load: [configuration],
       validationSchema,
-      validationOptions: { abortEarly: false, allowUnknown: true },
+      validationOptions: { libraryOptions: { abortEarly: false, allowUnknown: true } },
     }),
     AuthModule.forRoot({
       issuer: process.env.ISSUER_URL!,
