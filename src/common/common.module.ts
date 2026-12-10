@@ -1,9 +1,10 @@
 import { Global, Module } from '@nestjs/common';
-import { IdempotencyStore } from './idempotency/idempotency-store.service';
+// Idempotency is switched off for now; the owner will go through it by hand.
+// import { IdempotencyStore } from './idempotency/idempotency-store.service';
 
 @Global()
 @Module({
-  providers: [IdempotencyStore],
-  exports: [IdempotencyStore],
+  // providers: [IdempotencyStore],
+  // exports: [IdempotencyStore],
 })
 export class CommonModule {}
