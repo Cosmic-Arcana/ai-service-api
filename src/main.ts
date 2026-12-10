@@ -5,6 +5,7 @@ import { MicroserviceOptions, Transport } from '@nestjs/microservices';
 import { AppModule } from './app.module';
 import type { AppConfig } from './config/configuration';
 import { StructuredLogger } from './common/logging/structured-logger.service';
+import { correlationMiddleware } from '@cosmic-arcana/sdk';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
@@ -13,12 +14,12 @@ async function bootstrap(): Promise<void> {
   const serviceName = config.getOrThrow<string>('serviceName');
   const logger = new StructuredLogger(serviceName, config.getOrThrow<LogLevel>('logLevel'));
   app.useLogger(logger);
+  app.use(correlationMiddleware);
 
   const tcp = config.getOrThrow<AppConfig['tcp']>('tcp');
   const http = config.getOrThrow<AppConfig['http']>('http');
 
-  // inheritAppConfig shares the global interceptors with the TCP transport, so correlation,
-  // logging and idempotency apply to message handlers as well as HTTP routes.
+  // Share the global validation pipe and authentication guards with the TCP transport.
   app.connectMicroservice<MicroserviceOptions>(
     { transport: Transport.TCP, options: { host: tcp.host, port: tcp.port } },
     { inheritAppConfig: true },

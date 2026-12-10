@@ -1,14 +1,9 @@
-import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
-import { APP_INTERCEPTOR } from '@nestjs/core';
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
+import { AUTH_GUARDS, AuthModule, RPC_CONTEXT_INTERCEPTORS } from '@cosmic-arcana/sdk';
 import { configuration } from './config/configuration';
 import { validationSchema } from './config/validation.schema';
-import { CommonModule } from './common/common.module';
-import { CorrelationMiddleware } from './common/correlation/correlation.middleware';
-import { CorrelationInterceptor } from './common/correlation/correlation.interceptor';
-import { IdempotencyMiddleware } from './common/idempotency/idempotency.middleware';
-import { IdempotencyInterceptor } from './common/idempotency/idempotency.interceptor';
-import { LoggingInterceptor } from './common/logging/logging.interceptor';
 import { HealthModule } from './health/health.module';
 import { TarotModule } from './tarot/tarot.module';
 import { PredictionModule } from './prediction/prediction.module';
@@ -22,20 +17,25 @@ import { PredictionModule } from './prediction/prediction.module';
       validationSchema,
       validationOptions: { abortEarly: false, allowUnknown: true },
     }),
-    CommonModule,
+    AuthModule.forRoot({
+      issuer: process.env.ISSUER_URL!,
+      audiences: process.env.AUTH_AUDIENCES!.split(','),
+    }),
     HealthModule,
     TarotModule,
     PredictionModule,
   ],
   providers: [
-    // Order matters: correlation must be established before anything logs or dedupes.
-    { provide: APP_INTERCEPTOR, useClass: CorrelationInterceptor },
-    { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
-    { provide: APP_INTERCEPTOR, useClass: IdempotencyInterceptor },
+    ...AUTH_GUARDS,
+    ...RPC_CONTEXT_INTERCEPTORS,
+    {
+      provide: APP_PIPE,
+      useValue: new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+      }),
+    },
   ],
 })
-export class AppModule implements NestModule {
-  configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(CorrelationMiddleware, IdempotencyMiddleware).forRoutes('*');
-  }
-}
+export class AppModule {}
