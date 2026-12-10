@@ -33,6 +33,7 @@ export class HealthController {
   }
 
   @MessagePattern(AI_MESSAGE_PATTERNS.health)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the payload is declared so the global pipe validates it
   checkOverTcp(@Payload() _payload: HealthCheckRpcDto): { status: string } {
     return { status: 'ok' };
   }

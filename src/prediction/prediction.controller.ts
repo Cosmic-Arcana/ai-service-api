@@ -1,10 +1,7 @@
 import { Controller, Inject } from '@nestjs/common';
 import { MessagePattern, Payload, RpcException } from '@nestjs/microservices';
 import { RequireScopes, SpreadScope } from '@cosmic-arcana/sdk';
-import {
-  DrawTarotCardsRpcDto,
-  InterpretTarotReadingRpcDto,
-} from '@cosmic-arcana/contracts';
+import { DrawTarotCardsRpcDto, InterpretTarotReadingRpcDto } from '@cosmic-arcana/contracts';
 import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns';
 import { createPrediction } from './create-prediction.use-case';
 import { InterpretationRefusedError } from './interpretation-refused.error';

@@ -36,11 +36,7 @@ export const drawReading = (payload: DrawCardsPayload): DrawCardsResult => {
         askedAt: new Date(payload.askedAt),
       });
 
-  const drawn = drawCards(
-    TAROT_SPREADS[spreadId],
-    seed,
-    isGolden ? 'fisher-yates' : shuffle,
-  );
+  const drawn = drawCards(TAROT_SPREADS[spreadId], seed, isGolden ? 'fisher-yates' : shuffle);
 
   return { spreadId, shuffle, cards: drawn.map(toView) };
 };
