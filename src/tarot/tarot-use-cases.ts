@@ -8,7 +8,7 @@ import type { GetTarotCardPayload, GetTarotCardResult } from './contracts/tarot-
 import { drawCards, DrawnCard } from './draw-cards';
 import { createDrawSeed, GOLDEN_SEED } from './draw-seed';
 import { findTarotCard } from './tarot-deck';
-import { TAROT_SPREADS } from './tarot-spread';
+import { TAROT_SPREADS, type SpreadId } from './tarot-spread';
 
 const DEFAULT_SHUFFLE: ShuffleOption = 'fisher-yates';
 
@@ -23,6 +23,8 @@ const toView = ({ position, card, reversed }: DrawnCard): DrawnCardView => ({
 });
 
 export const drawReading = (payload: DrawCardsPayload): DrawCardsResult => {
+  // The payload parser has already rejected spreads outside TAROT_SPREADS; the contract types it as string.
+  const spreadId = payload.spreadId as SpreadId;
   const shuffle = payload.shuffle ?? DEFAULT_SHUFFLE;
   const isGolden = shuffle === 'golden-seed';
   const seed = isGolden
@@ -30,17 +32,17 @@ export const drawReading = (payload: DrawCardsPayload): DrawCardsResult => {
     : createDrawSeed({
         userId: payload.userId,
         question: payload.question,
-        spreadId: payload.spreadId,
+        spreadId,
         askedAt: new Date(payload.askedAt),
       });
 
   const drawn = drawCards(
-    TAROT_SPREADS[payload.spreadId],
+    TAROT_SPREADS[spreadId],
     seed,
     isGolden ? 'fisher-yates' : shuffle,
   );
 
-  return { spreadId: payload.spreadId, shuffle, cards: drawn.map(toView) };
+  return { spreadId, shuffle, cards: drawn.map(toView) };
 };
 
 export const getTarotCard = ({ cardId }: GetTarotCardPayload): GetTarotCardResult => ({
