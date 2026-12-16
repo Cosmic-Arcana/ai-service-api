@@ -1,5 +1,5 @@
-import * as Joi from 'joi';
-import { AI_EFFORT_LEVELS } from './configuration';
+import Joi from 'joi';
+import { AI_EFFORT_LEVELS } from './configuration.js';
 
 export const validationSchema = Joi.object({
   NODE_ENV: Joi.string().valid('development', 'test', 'production').default('development'),
