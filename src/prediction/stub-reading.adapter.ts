@@ -4,7 +4,7 @@ import type {
   InterpretationRequest,
   InterpretationResult,
   ReadingInterpreterPort,
-} from './reading-interpreter.port';
+} from './reading-interpreter.port.js';
 const TONES = ['steady', 'restless', 'quiet', 'bright'] as const;
 
 /**

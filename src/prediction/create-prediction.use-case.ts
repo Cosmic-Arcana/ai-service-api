@@ -1,6 +1,6 @@
-import type { DrawCardsPayload, DrawCardsResult } from '../tarot/contracts/draw-cards.contract';
-import { drawReading } from '../tarot/tarot-use-cases';
-import type { InterpretationResult, ReadingInterpreterPort } from './reading-interpreter.port';
+import type { DrawCardsPayload, DrawCardsResult } from '../tarot/contracts/draw-cards.contract.js';
+import { drawReading } from '../tarot/tarot-use-cases.js';
+import type { InterpretationResult, ReadingInterpreterPort } from './reading-interpreter.port.js';
 
 export interface PredictionResult {
   draw: DrawCardsResult;

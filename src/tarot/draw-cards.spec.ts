@@ -1,7 +1,7 @@
-import { drawCards } from './draw-cards';
-import { SHUFFLE_ALGORITHMS } from './shuffle-algorithms';
-import { TAROT_DECK } from './tarot-deck';
-import { TAROT_SPREADS, TarotSpread } from './tarot-spread';
+import { drawCards } from './draw-cards.js';
+import { SHUFFLE_ALGORITHMS } from './shuffle-algorithms.js';
+import { TAROT_DECK } from './tarot-deck.js';
+import { TAROT_SPREADS, TarotSpread } from './tarot-spread.js';
 
 const WHOLE_DECK: TarotSpread = {
   id: 'whole-deck',

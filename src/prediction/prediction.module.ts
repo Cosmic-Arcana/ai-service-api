@@ -1,14 +1,14 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AppConfig } from '../config/configuration';
+import type { AppConfig } from '../config/configuration.js';
 import {
   ANTHROPIC_CLIENT,
   AnthropicReadingAdapter,
   createAnthropicClient,
-} from './anthropic-reading.adapter';
-import { PredictionController } from './prediction.controller';
-import { StubReadingAdapter } from './stub-reading.adapter';
-import { READING_INTERPRETER } from './reading-interpreter.port';
+} from './anthropic-reading.adapter.js';
+import { PredictionController } from './prediction.controller.js';
+import { StubReadingAdapter } from './stub-reading.adapter.js';
+import { READING_INTERPRETER } from './reading-interpreter.port.js';
 
 @Module({
   controllers: [PredictionController],

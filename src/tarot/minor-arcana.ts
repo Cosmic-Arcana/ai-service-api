@@ -1,4 +1,4 @@
-import { MinorArcanaCard, TAROT_SUITS, TarotElement, TarotSuit, toCardId } from './tarot-card';
+import { MinorArcanaCard, TAROT_SUITS, TarotElement, TarotSuit, toCardId } from './tarot-card.js';
 
 type MinorArcanaEntry = [keywords: string[], upright: string, reversed: string];
 

@@ -1,6 +1,6 @@
-import type { DrawCardsPayload } from './contracts/draw-cards.contract';
-import { findTarotCard } from './tarot-deck';
-import { drawReading, getTarotCard } from './tarot-use-cases';
+import type { DrawCardsPayload } from './contracts/draw-cards.contract.js';
+import { findTarotCard } from './tarot-deck.js';
+import { drawReading, getTarotCard } from './tarot-use-cases.js';
 
 const GOLDEN_THREE_CARD_DRAW = ['seven-of-cups', 'the-empress', 'temperance'];
 

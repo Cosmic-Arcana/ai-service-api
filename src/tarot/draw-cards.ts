@@ -1,8 +1,8 @@
-import { SeededRandom } from './seeded-random';
-import { shuffle, ShuffleAlgorithm } from './shuffle-algorithms';
-import type { TarotCard } from './tarot-card';
-import { TAROT_DECK } from './tarot-deck';
-import type { SpreadPosition, TarotSpread } from './tarot-spread';
+import { SeededRandom } from './seeded-random.js';
+import { shuffle, ShuffleAlgorithm } from './shuffle-algorithms.js';
+import type { TarotCard } from './tarot-card.js';
+import { TAROT_DECK } from './tarot-deck.js';
+import type { SpreadPosition, TarotSpread } from './tarot-spread.js';
 
 export interface DrawnCard {
   position: SpreadPosition;

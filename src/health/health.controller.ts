@@ -1,15 +1,18 @@
 import { Controller, Get } from '@nestjs/common';
-import { MessagePattern } from '@nestjs/microservices';
+import { MessagePattern, Payload } from '@nestjs/microservices';
 import {
   HealthCheck,
   HealthCheckResult,
   HealthCheckService,
   MemoryHealthIndicator,
 } from '@nestjs/terminus';
-import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns';
+import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns.js';
+import { Public } from '@cosmic-arcana/sdk';
+import { HealthCheckRpcDto } from '@cosmic-arcana/contracts';
 
 const HEAP_LIMIT_BYTES = 512 * 1024 * 1024;
 
+@Public()
 @Controller('health')
 export class HealthController {
   constructor(
@@ -30,7 +33,8 @@ export class HealthController {
   }
 
   @MessagePattern(AI_MESSAGE_PATTERNS.health)
-  checkOverTcp(): { status: string } {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the payload is declared so the global pipe validates it
+  checkOverTcp(@Payload() _payload: HealthCheckRpcDto): { status: string } {
     return { status: 'ok' };
   }
 }

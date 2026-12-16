@@ -1,4 +1,4 @@
-import type { SeededRandom } from './seeded-random';
+import type { SeededRandom } from './seeded-random.js';
 
 export const SHUFFLE_ALGORITHMS = [
   'fisher-yates',

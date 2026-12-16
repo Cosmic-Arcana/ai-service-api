@@ -1,5 +1,6 @@
-import { InterpretationRefusedError } from './interpretation-refused.error';
-import { AnthropicReadingAdapter } from './anthropic-reading.adapter';
+import { jest } from '@jest/globals';
+import { InterpretationRefusedError } from './interpretation-refused.error.js';
+import { AnthropicReadingAdapter } from './anthropic-reading.adapter.js';
 
 describe('AnthropicReadingAdapter', () => {
   const config = {

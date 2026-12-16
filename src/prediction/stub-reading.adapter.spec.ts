@@ -1,4 +1,4 @@
-import { StubReadingAdapter } from './stub-reading.adapter';
+import { StubReadingAdapter } from './stub-reading.adapter.js';
 
 const cards = [
   { positionKey: 'past', cardId: 'the-star', cardName: 'The Star', reversed: false },

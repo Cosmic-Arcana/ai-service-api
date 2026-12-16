@@ -1,6 +1,6 @@
-import { MAJOR_ARCANA } from './major-arcana';
-import { MINOR_ARCANA } from './minor-arcana';
-import type { TarotCard } from './tarot-card';
+import { MAJOR_ARCANA } from './major-arcana.js';
+import { MINOR_ARCANA } from './minor-arcana.js';
+import type { TarotCard } from './tarot-card.js';
 
 /**
  * The order is part of the draw contract: a seed maps to deck positions, so reordering this

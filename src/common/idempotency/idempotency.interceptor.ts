@@ -12,9 +12,9 @@ import type { Request, Response } from 'express';
 import {
   IDEMPOTENCY_KEY_HEADER,
   IDEMPOTENCY_REPLAYED_HEADER,
-} from '../correlation/correlation.constants';
-import type { MessageEnvelope } from '../messaging/message-envelope';
-import { fingerprintOf, IdempotencyStore } from './idempotency-store.service';
+} from '../correlation/correlation.constants.js';
+import type { MessageEnvelope } from '../messaging/message-envelope.js';
+import { fingerprintOf, IdempotencyStore } from './idempotency-store.service.js';
 
 function expressRoutePath(request: Request): string {
   const route = request.route as { path?: unknown } | undefined;

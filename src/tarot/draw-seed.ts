@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { SpreadId } from './tarot-spread';
+import type { SpreadId } from './tarot-spread.js';
 
 export const GOLDEN_SEED = 'golden-seed';
 

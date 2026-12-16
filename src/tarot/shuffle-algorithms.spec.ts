@@ -1,5 +1,5 @@
-import { SeededRandom } from './seeded-random';
-import { shuffle, SHUFFLE_ALGORITHMS } from './shuffle-algorithms';
+import { SeededRandom } from './seeded-random.js';
+import { shuffle, SHUFFLE_ALGORITHMS } from './shuffle-algorithms.js';
 
 const DECK = Array.from({ length: 78 }, (_, index) => index);
 

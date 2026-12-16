@@ -1,4 +1,4 @@
-import { createDrawSeed, DrawSeedInput } from './draw-seed';
+import { createDrawSeed, DrawSeedInput } from './draw-seed.js';
 
 const base: DrawSeedInput = {
   userId: 'user-123',

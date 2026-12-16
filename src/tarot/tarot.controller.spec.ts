@@ -1,6 +1,5 @@
-import { RpcException } from '@nestjs/microservices';
-import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns';
-import { TarotController } from './tarot.controller';
+import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns.js';
+import { TarotController } from './tarot.controller.js';
 
 const envelope = (data: unknown) => ({
   meta: {
@@ -30,19 +29,5 @@ describe('TarotController', () => {
 
   it('looks up a card on ai.tarot.card', () => {
     expect(controller.card(envelope({ cardId: 'the-star' })).card?.name).toBe('The Star');
-  });
-
-  it('rejects an invalid draw payload as RpcException', () => {
-    expect(() => controller.draw({ not: 'an envelope' })).toThrow(RpcException);
-    expect(() =>
-      controller.draw(
-        envelope({
-          userId: 'user-123',
-          question: 'x',
-          spreadId: 'celtic-cross',
-          askedAt: '2026-09-21T09:00:00.000Z',
-        }),
-      ),
-    ).toThrow(RpcException);
   });
 });

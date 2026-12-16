@@ -1,5 +1,6 @@
-import { createPrediction } from './create-prediction.use-case';
-import type { ReadingInterpreterPort } from './reading-interpreter.port';
+import { jest } from '@jest/globals';
+import { createPrediction } from './create-prediction.use-case.js';
+import type { ReadingInterpreterPort } from './reading-interpreter.port.js';
 
 describe('createPrediction', () => {
   it('draws cards then asks the interpreter', async () => {

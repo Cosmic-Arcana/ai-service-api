@@ -1,32 +1,13 @@
-import { SHUFFLE_ALGORITHMS } from '../shuffle-algorithms';
-import type { SpreadId } from '../tarot-spread';
+import {
+  TAROT_SHUFFLE_OPTIONS,
+  type DrawTarotCardsRequestV1,
+  type DrawTarotCardsResponseV1,
+  type DrawnTarotCardV1,
+  type TarotShuffleOptionV1,
+} from '@cosmic-arcana/contracts';
 
-export const SHUFFLE_OPTIONS = [...SHUFFLE_ALGORITHMS, 'golden-seed'] as const;
-
-export type ShuffleOption = (typeof SHUFFLE_OPTIONS)[number];
-
-export interface DrawCardsPayload {
-  userId: string;
-  question: string;
-  spreadId: SpreadId;
-  /** Defaults to `fisher-yates`. `golden-seed` ignores user, question and day: everyone gets the same cards. */
-  shuffle?: ShuffleOption;
-  /** ISO 8601 moment the user asked, fixed by the caller so a retry after UTC midnight replays the same draw. */
-  askedAt: string;
-}
-
-export interface DrawnCardView {
-  positionKey: string;
-  positionLabel: string;
-  cardId: string;
-  cardName: string;
-  reversed: boolean;
-  keywords: readonly string[];
-  meaning: string;
-}
-
-export interface DrawCardsResult {
-  spreadId: SpreadId;
-  shuffle: ShuffleOption;
-  cards: DrawnCardView[];
-}
+export const SHUFFLE_OPTIONS = [...TAROT_SHUFFLE_OPTIONS];
+export type ShuffleOption = TarotShuffleOptionV1;
+export type DrawCardsPayload = DrawTarotCardsRequestV1;
+export type DrawnCardView = DrawnTarotCardV1;
+export type DrawCardsResult = DrawTarotCardsResponseV1;

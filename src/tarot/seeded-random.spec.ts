@@ -1,4 +1,4 @@
-import { SeededRandom } from './seeded-random';
+import { SeededRandom } from './seeded-random.js';
 
 const sequence = (seed: string, length: number, max: number): number[] => {
   const random = new SeededRandom(seed);
