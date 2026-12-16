@@ -3,12 +3,12 @@ import type {
   DrawCardsResult,
   DrawnCardView,
   ShuffleOption,
-} from './contracts/draw-cards.contract';
-import type { GetTarotCardPayload, GetTarotCardResult } from './contracts/tarot-card.contract';
-import { drawCards, DrawnCard } from './draw-cards';
-import { createDrawSeed, GOLDEN_SEED } from './draw-seed';
-import { findTarotCard } from './tarot-deck';
-import { TAROT_SPREADS, type SpreadId } from './tarot-spread';
+} from './contracts/draw-cards.contract.js';
+import type { GetTarotCardPayload, GetTarotCardResult } from './contracts/tarot-card.contract.js';
+import { drawCards, DrawnCard } from './draw-cards.js';
+import { createDrawSeed, GOLDEN_SEED } from './draw-seed.js';
+import { findTarotCard } from './tarot-deck.js';
+import { TAROT_SPREADS, type SpreadId } from './tarot-spread.js';
 
 const DEFAULT_SHUFFLE: ShuffleOption = 'fisher-yates';
 

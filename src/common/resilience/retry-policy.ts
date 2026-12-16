@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { MonoTypeOperatorFunction, retry, throwError, timeout, timer, pipe } from 'rxjs';
-import type { RetryConfig } from '../../config/configuration';
+import type { RetryConfig } from '../../config/configuration.js';
 
 const RETRYABLE_STATUS_CODES = new Set([408, 425, 429, 500, 502, 503, 504]);
 const RETRYABLE_ERROR_CODES = new Set([

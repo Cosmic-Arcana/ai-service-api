@@ -1,5 +1,5 @@
-import { TAROT_SUITS } from './tarot-card';
-import { findTarotCard, TAROT_DECK } from './tarot-deck';
+import { TAROT_SUITS } from './tarot-card.js';
+import { findTarotCard, TAROT_DECK } from './tarot-deck.js';
 
 describe('TAROT_DECK', () => {
   it('holds 78 cards with unique ids', () => {

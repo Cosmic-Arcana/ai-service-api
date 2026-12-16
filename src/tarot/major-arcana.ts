@@ -1,4 +1,4 @@
-import { MajorArcanaCard, toCardId } from './tarot-card';
+import { MajorArcanaCard, toCardId } from './tarot-card.js';
 
 type MajorArcanaEntry = [
   name: string,

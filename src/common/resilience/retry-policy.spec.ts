@@ -1,5 +1,5 @@
-import { computeBackoffDelay, isRetryableError } from './retry-policy';
-import type { RetryConfig } from '../../config/configuration';
+import { computeBackoffDelay, isRetryableError } from './retry-policy.js';
+import type { RetryConfig } from '../../config/configuration.js';
 
 const config: RetryConfig = {
   maxAttempts: 3,

@@ -6,7 +6,7 @@ import {
   HealthCheckService,
   MemoryHealthIndicator,
 } from '@nestjs/terminus';
-import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns';
+import { AI_MESSAGE_PATTERNS } from '../common/messaging/ai-message-patterns.js';
 import { Public } from '@cosmic-arcana/sdk';
 import { HealthCheckRpcDto } from '@cosmic-arcana/contracts';
 

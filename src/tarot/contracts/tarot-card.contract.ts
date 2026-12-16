@@ -1,4 +1,4 @@
-import type { TarotCard } from '../tarot-card';
+import type { TarotCard } from '../tarot-card.js';
 
 export interface GetTarotCardPayload {
   cardId: string;

@@ -1,7 +1,7 @@
 import { CallHandler, ExecutionContext, Injectable, Logger, NestInterceptor } from '@nestjs/common';
 import { Observable, tap } from 'rxjs';
 import type { Request, Response } from 'express';
-import type { MessageEnvelope } from '../messaging/message-envelope';
+import type { MessageEnvelope } from '../messaging/message-envelope.js';
 
 function expressRoutePath(request: Request): string {
   const route = request.route as { path?: unknown } | undefined;

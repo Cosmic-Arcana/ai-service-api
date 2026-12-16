@@ -1,5 +1,6 @@
+import { jest } from '@jest/globals';
 import { ConfigService } from '@nestjs/config';
-import { fingerprintOf, IdempotencyStore } from './idempotency-store.service';
+import { fingerprintOf, IdempotencyStore } from './idempotency-store.service.js';
 
 const buildStore = (overrides: Partial<Record<string, number>> = {}): IdempotencyStore => {
   const config = {

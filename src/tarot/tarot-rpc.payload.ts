@@ -1,8 +1,8 @@
 import { RpcException } from '@nestjs/microservices';
-import { isMessageEnvelope, type MessageEnvelope } from '../common/messaging/message-envelope';
-import { SHUFFLE_OPTIONS, type DrawCardsPayload } from './contracts/draw-cards.contract';
-import type { GetTarotCardPayload } from './contracts/tarot-card.contract';
-import { TAROT_SPREADS } from './tarot-spread';
+import { isMessageEnvelope, type MessageEnvelope } from '../common/messaging/message-envelope.js';
+import { SHUFFLE_OPTIONS, type DrawCardsPayload } from './contracts/draw-cards.contract.js';
+import type { GetTarotCardPayload } from './contracts/tarot-card.contract.js';
+import { TAROT_SPREADS } from './tarot-spread.js';
 
 const reject = (message: string): never => {
   throw new RpcException({ code: 'invalid_payload', message });

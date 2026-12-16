@@ -1,4 +1,4 @@
-import type { DrawnCardView } from '../tarot/contracts/draw-cards.contract';
+import type { DrawnCardView } from '../tarot/contracts/draw-cards.contract.js';
 
 export interface InterpretationRequest {
   question: string;

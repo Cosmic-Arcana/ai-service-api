@@ -2,11 +2,11 @@ import { Module, ValidationPipe } from '@nestjs/common';
 import { APP_PIPE } from '@nestjs/core';
 import { ConfigModule } from '@nestjs/config';
 import { AUTH_GUARDS, AuthModule, RPC_CONTEXT_INTERCEPTORS } from '@cosmic-arcana/sdk';
-import { configuration } from './config/configuration';
-import { validationSchema } from './config/validation.schema';
-import { HealthModule } from './health/health.module';
-import { TarotModule } from './tarot/tarot.module';
-import { PredictionModule } from './prediction/prediction.module';
+import { configuration } from './config/configuration.js';
+import { validationSchema } from './config/validation.schema.js';
+import { HealthModule } from './health/health.module.js';
+import { TarotModule } from './tarot/tarot.module.js';
+import { PredictionModule } from './prediction/prediction.module.js';
 
 @Module({
   imports: [

@@ -1,13 +1,13 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import type { AppConfig } from '../config/configuration';
-import { InterpretationRefusedError } from './interpretation-refused.error';
+import type { AppConfig } from '../config/configuration.js';
+import { InterpretationRefusedError } from './interpretation-refused.error.js';
 import type {
   InterpretationRequest,
   InterpretationResult,
   ReadingInterpreterPort,
-} from './reading-interpreter.port';
+} from './reading-interpreter.port.js';
 
 const SYSTEM = [
   'You write fictional tarot-style interpretations for entertainment.',

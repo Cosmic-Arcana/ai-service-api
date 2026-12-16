@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { TarotController } from './tarot.controller';
+import { TarotController } from './tarot.controller.js';
 
 @Module({
   controllers: [TarotController],

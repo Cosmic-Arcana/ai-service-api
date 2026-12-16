@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
-import { IDEMPOTENCY_KEY_HEADER } from '../correlation/correlation.constants';
+import { IDEMPOTENCY_KEY_HEADER } from '../correlation/correlation.constants.js';
 
 const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
